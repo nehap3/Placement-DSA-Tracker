@@ -1,0 +1,14 @@
+package com.neha.tracker.repository;
+
+import com.neha.tracker.model.TopicProgress;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+
+public interface TopicProgressRepository extends JpaRepository<TopicProgress, Long> {
+
+    List<TopicProgress> findByUserId(Long userId);
+
+    List<TopicProgress> findByUserIdAndStatus(Long userId, String status);
+
+}
